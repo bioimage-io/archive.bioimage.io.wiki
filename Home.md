@@ -1,7 +1,10 @@
+This wiki provides guidelines for BioImage.IO team members. Everyone in the team is more than welcome to add information here regarding the maintenance, deployment or functioning of BioImage.IO.
 
 # Updating the documentation of BioImage.IO
 
-## Add a new item that lives in the `docs` file to the slidebar
+## Add a new item to the sidebar
+
+### The item (markdown) lives in `docs`
 
 - Add the new item in [bioimage.io/docs/_sidebar.md](https://github.com/bioimage-io/bioimage.io/blob/main/docs/_sidebar.md). E.g.:
   ```
@@ -9,7 +12,7 @@
   ```
   Documentation is rendered from the `docs` folder, so the markdown needs to live there.
 
-## Add a new item that lives in another repository to the slidebar
+### The item (markdown) lives in another repository
 - Add the [alias item](https://github.com/bioimage-io/bioimage.io/blob/main/docs/index.html#L49) into the `index.html` file. For example:
   ```
         homepage: homepage,
