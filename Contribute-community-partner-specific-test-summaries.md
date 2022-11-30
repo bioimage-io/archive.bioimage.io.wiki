@@ -13,3 +13,6 @@ These dedicated partner test workflows are triggered by the collection CI: [trig
 - (unfinished) example deepimagej:
     - gh workflow called by collection CI: [test_bioimageio_resources.yaml](https://github.com/deepimagej/models/blob/master/.github/workflows/test_bioimageio_resources.yaml)
     - config in collection repo: [collection_rdf_template.yaml#L41-L50](https://github.com/bioimage-io/collection-bioimage-io/blob/7aeb323b00750b1114678870458da3844f644ac8/collection_rdf_template.yaml#L41-L50)
+    - Specific material from [deepImageJ's model repository](https://github.com/deepimagej/models) to run the CI:
+       - A drafted GitHub actions [workflow](https://github.com/deepimagej/models/blob/master/.github/workflows/test-deepimagej.yaml) to download the installation of Fiji/ImageJ and call the [deepImageJ](https://github.com/deepimagej/models/blob/master/macroDIJ.ijm) macro that processes the test image and generates an output for each of the models in the repo. The workflow will test that all the models produce the corresponding output tiff file. 
+        - The workflow calls deepImageJ in headless mode
