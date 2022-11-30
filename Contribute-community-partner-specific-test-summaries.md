@@ -1,6 +1,8 @@
 A partner may generate test summaries. 
 
-This wiki page is still work in progress...
+In the partner section of [collection_rdf_template.yaml](https://github.com/FynnBe/collection-bioimage-io/blob/main/collection_rdf_template.yaml) we need to specify your partner_id (e.g. 'ilastik') and your workflow which creates and deploys your test summaries.
+
+These dedicated partner test workflows are triggered by the collection CI: [trigger_partner_wf.yaml](https://github.com/bioimage-io/collection-bioimage-io/blob/main/.github/workflows/trigger_partner_wf.yaml).
 
 -  example ilastik: 
     -  repository with ilastik's test ci: https://github.com/ilastik/bioimage-io-resources
