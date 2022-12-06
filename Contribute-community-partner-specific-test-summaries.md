@@ -4,6 +4,37 @@ In the partner section of [collection_rdf_template.yaml](https://github.com/Fynn
 
 These dedicated partner test workflows are triggered by the collection CI: [trigger_partner_wf.yaml](https://github.com/bioimage-io/collection-bioimage-io/blob/main/.github/workflows/trigger_partner_wf.yaml).
 
+The partner repository needs to implement a GitHub Actions workflow which is callable from another workflow and accepts a `pending_matrix` input:
+```yaml
+on:
+  workflow_dispatch:
+    inputs:
+      pending_matrix:
+        description: 'json encoded gh matrix of pending validations for new or updated resources (default: test on all resources)'
+        required: true
+        default: '{"include": [{"resource_id": "**", "version_id": "**"}]}'
+        type: string
+```
+
+The workflow should generate test summaries for the resource versions given by `pending_matrix`.
+The resource versions can be found on the `gh-pages` branch of the [collection-bioimage-io](https://github.com/bioimage-io/collection-bioimage-io/tree/gh-pages) repository as https://github.com/bioimage-io/collection-bioimage-io/tree/gh-pages/rdfs/<resource_id>/<version_id>/rdf.yaml
+
+Test summaries are mappings with the following keys saved as `.yaml` files:
+```yaml
+bioimageio_spec_version: # str
+bioimageio_core_version: # str
+error: # Union[None, str, Dict[str, Any]]
+name: # str
+nested_errors: # Optional[Dict[str, dict]]
+source_name: # str
+status: # Union[Literal["passed", "failed"], str]
+traceback: # Optional[List[str]]
+warnings: # dict
+```
+The current keys are defined [here](https://github.com/bioimage-io/core-bioimage-io-python/blob/f649ce9a99d82579b466607d032a4bb20dd570c6/bioimageio/core/common.py#L4)
+
+
+
 -  example ilastik: 
     -  repository with ilastik's test ci: https://github.com/ilastik/bioimage-io-resources
     -  this github actions workflow is called by the collection CI: [test_bioimageio_resources.yaml](https://github.com/ilastik/bioimage-io-resources/blob/main/.github/workflows/test_bioimageio_resources.yaml)
