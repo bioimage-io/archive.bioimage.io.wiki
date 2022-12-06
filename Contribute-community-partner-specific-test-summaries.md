@@ -2,7 +2,7 @@ A partner may generate test summaries.
 
 In the partner section of [collection_rdf_template.yaml](https://github.com/FynnBe/collection-bioimage-io/blob/main/collection_rdf_template.yaml) we need to specify your partner_id (e.g. 'ilastik') and your workflow which creates and deploys your test summaries.
 
-These dedicated partner test workflows are triggered by the collection CI [trigger_partner_wf.yaml](https://github.com/bioimage-io/collection-bioimage-io/blob/main/.github/workflows/trigger_partner_wf.yaml) for any newly added resource version.
+These dedicated partner test workflows are triggered by the collection CI [trigger_partner_wf.yaml](https://github.com/bioimage-io/collection-bioimage-io/blob/main/.github/workflows/trigger_partner_wf.yaml) for any newly added resource version. 
 For this to work the partner repository needs to invite @bioimageiobot as collaborator and the partner repository needs to implement a GitHub Actions workflow which is callable from another workflow and accepts a `pending_matrix` input:
 ```yaml
 on:
@@ -14,6 +14,8 @@ on:
         default: '{"include": [{"resource_id": "**", "version_id": "**"}]}'
         type: string
 ```
+
+If the partner's test itself changes due to a new release, etc, or another test is added, it is the partner's (CI's) responsibility to trigger this workflow on the appropriate resources (or all).
 
 The workflow should generate test summaries for the resource versions given by `pending_matrix`.
 The RDFs of any resource version can be found in the `gh-pages` branch of the [collection-bioimage-io](https://github.com/bioimage-io/collection-bioimage-io/tree/gh-pages) repository as https://github.com/bioimage-io/collection-bioimage-io/tree/gh-pages/rdfs/<resource_id\>/\<version_id\>/rdf.yaml
