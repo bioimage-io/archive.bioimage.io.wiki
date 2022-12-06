@@ -2,9 +2,8 @@ A partner may generate test summaries.
 
 In the partner section of [collection_rdf_template.yaml](https://github.com/FynnBe/collection-bioimage-io/blob/main/collection_rdf_template.yaml) we need to specify your partner_id (e.g. 'ilastik') and your workflow which creates and deploys your test summaries.
 
-These dedicated partner test workflows are triggered by the collection CI: [trigger_partner_wf.yaml](https://github.com/bioimage-io/collection-bioimage-io/blob/main/.github/workflows/trigger_partner_wf.yaml).
-
-The partner repository needs to implement a GitHub Actions workflow which is callable from another workflow and accepts a `pending_matrix` input:
+These dedicated partner test workflows are triggered by the collection CI [trigger_partner_wf.yaml](https://github.com/bioimage-io/collection-bioimage-io/blob/main/.github/workflows/trigger_partner_wf.yaml) for any newly added resource version.
+For this to work the partner repository needs to invite @bioimageiobot as collaborator and the partner repository needs to implement a GitHub Actions workflow which is callable from another workflow and accepts a `pending_matrix` input:
 ```yaml
 on:
   workflow_dispatch:
@@ -17,7 +16,7 @@ on:
 ```
 
 The workflow should generate test summaries for the resource versions given by `pending_matrix`.
-The resource versions can be found on the `gh-pages` branch of the [collection-bioimage-io](https://github.com/bioimage-io/collection-bioimage-io/tree/gh-pages) repository as https://github.com/bioimage-io/collection-bioimage-io/tree/gh-pages/rdfs/<resource_id>/<version_id>/rdf.yaml
+The RDFs of any resource version can be found in the `gh-pages` branch of the [collection-bioimage-io](https://github.com/bioimage-io/collection-bioimage-io/tree/gh-pages) repository as https://github.com/bioimage-io/collection-bioimage-io/tree/gh-pages/rdfs/<resource_id\>/\<version_id\>/rdf.yaml
 
 Test summaries are mappings with the following keys saved as `.yaml` files:
 ```yaml
@@ -31,14 +30,18 @@ status: # Union[Literal["passed", "failed"], str]
 traceback: # Optional[List[str]]
 warnings: # dict
 ```
-The current keys are defined [here](https://github.com/bioimage-io/core-bioimage-io-python/blob/f649ce9a99d82579b466607d032a4bb20dd570c6/bioimageio/core/common.py#L4)
+The current keys are defined [here](https://github.com/bioimage-io/core-bioimage-io-python/blob/f649ce9a99d82579b466607d032a4bb20dd570c6/bioimageio/core/common.py#L4).
 
-
+The GitHub Actions workflow should generated these test summaries and deploy them as configured in https://github.com/bioimage-io/collection-bioimage-io/blob/main/collection_rdf_template.yaml :config:partner:\<partner entry\>:test_summaries
+https://github.com/ilastik/bioimage-io-resources/tree/gh-pages/test_summaries/10.5281/zenodo.5749843/5877226
+The collection-bioimage-io CI combines all partner and the bioimageio core test summaries and deploys this test summary to
+https://github.com/bioimage-io/collection-bioimage-io/blob/gh-pages/rdfs/<resource_id\>/\<version_id\>.test_summary.yaml, e.g. [here](https://github.com/bioimage-io/collection-bioimage-io/blob/gh-pages/rdfs/10.5281/zenodo.5749843/5877226/test_summary.yaml)
+from which the bioimage.io website renders them.
 
 -  example ilastik: 
     -  repository with ilastik's test ci: https://github.com/ilastik/bioimage-io-resources
     -  this github actions workflow is called by the collection CI: [test_bioimageio_resources.yaml](https://github.com/ilastik/bioimage-io-resources/blob/main/.github/workflows/test_bioimageio_resources.yaml)
-    -  deployed test summaries: https://github.com/ilastik/bioimage-io-resources/tree/gh-pages
+    -  deployed test summaries: https://github.com/ilastik/bioimage-io-resources/tree/gh-pages/test_summaries
     -  config of this process in collection repo: [collection_rdf_template.yaml#L63-L68](https://github.com/bioimage-io/collection-bioimage-io/blob/7aeb323b00750b1114678870458da3844f644ac8/collection_rdf_template.yaml#L63-L68)
 
 - (unfinished) example deepimagej:
