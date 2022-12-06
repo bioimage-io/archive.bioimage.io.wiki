@@ -34,8 +34,9 @@ warnings: # dict
 ```
 The current keys are defined [here](https://github.com/bioimage-io/core-bioimage-io-python/blob/f649ce9a99d82579b466607d032a4bb20dd570c6/bioimageio/core/common.py#L4).
 
-The GitHub Actions workflow should generated these test summaries and deploy them as configured in https://github.com/bioimage-io/collection-bioimage-io/blob/main/collection_rdf_template.yaml :config:partner:\<partner entry\>:test_summaries
-https://github.com/ilastik/bioimage-io-resources/tree/gh-pages/test_summaries/10.5281/zenodo.5749843/5877226
+The GitHub Actions workflow should generate these test summaries and deploy them as configured in https://github.com/bioimage-io/collection-bioimage-io/blob/main/collection_rdf_template.yaml :config:partner:\<partner entry\>:test_summaries as individual test files `test_summary*.yaml` in the subfolder \<resource_id\>/\<version_id\> ([example](https://github.com/ilastik/bioimage-io-resources/tree/gh-pages/test_summaries/10.5281/zenodo.5749843/5877226))
+
+
 The collection-bioimage-io CI combines all partner and the bioimageio core test summaries and deploys this test summary to
 https://github.com/bioimage-io/collection-bioimage-io/blob/gh-pages/rdfs/<resource_id\>/\<version_id\>.test_summary.yaml, e.g. [here](https://github.com/bioimage-io/collection-bioimage-io/blob/gh-pages/rdfs/10.5281/zenodo.5749843/5877226/test_summary.yaml)
 from which the bioimage.io website renders them.
@@ -46,7 +47,7 @@ from which the bioimage.io website renders them.
     -  deployed test summaries: https://github.com/ilastik/bioimage-io-resources/tree/gh-pages/test_summaries
     -  config of this process in collection repo: [collection_rdf_template.yaml#L63-L68](https://github.com/bioimage-io/collection-bioimage-io/blob/7aeb323b00750b1114678870458da3844f644ac8/collection_rdf_template.yaml#L63-L68)
 
-- (unfinished) example deepimagej:
+- example deepimagej:
     - gh workflow called by collection CI: [test_bioimageio_resources.yaml](https://github.com/deepimagej/models/blob/master/.github/workflows/test_bioimageio_resources.yaml)
     - config in collection repo: [collection_rdf_template.yaml#L41-L50](https://github.com/bioimage-io/collection-bioimage-io/blob/7aeb323b00750b1114678870458da3844f644ac8/collection_rdf_template.yaml#L41-L50)
     - Specific material from [deepImageJ's model repository](https://github.com/deepimagej/models) to run the CI:
