@@ -1,3 +1,5 @@
+**Warning: The following content is outdated**
+
 ## Setup
 A partner may generate test summaries. 
 
